@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Registration System</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  /* background: linear-gradient(135deg, #6366f1, #9333ea); */
+  background-image: url('https://images.freeimages.com/images/large-previews/701/my-university-library-3-1442034.jpg');
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 400px;
+  background: #fff;
+  background-color: rgb(76, 245, 248);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+h1, h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+textarea {
+  resize: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.primary {
+  background: #6366f1;
+  color: #fff;
+}
+
+.outline {
+  background: transparent;
+  border: 1px solid #6366f1;
+  color: #6366f1;
+}
+
+.link {
+  text-align: center;
+  color: #6366f1;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.msg {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.error { color: red; }
+.success { color: green; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HOME -->
+  <div class="page active" id="home">
+    <h2>Welcome to Our Library</h2>
+    <p>Follow the process to use library</p>
+    <button class="primary" onclick="showPage('login')">Login</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="page" id="login">
+    <h2>Login</h2>
+    <div class="msg error" id="loginMsg"></div>
+
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+
+    <button class="primary" onclick="login()">Login</button>
+    <div class="link" onclick="showPage('home')">Back to Home</div>
+  </div>
+
+  <!-- REGISTRATION FORM -->
+  <div class="page" id="registration">
+    <h2>User Registration</h2>
+    <div class="msg error" id="regMsg"></div>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="tel" id="phone" placeholder="Phone Number">
+
+    <textarea id="address" placeholder="Address"></textarea>
+
+    <select id="qualification">
+      <option value="">Select Qualification</option>
+      <option>High School</option>
+      <option>Diploma</option>
+      <option> under Graduate</option>
+      <option>Post Graduate</option>
+    </select>
+
+    <textarea id="experience" placeholder="Work Experience"></textarea>
+
+    <button class="primary" onclick="submitRegistration()">Submit Registration</button>
+  </div>
+
+    <!-- LIBRARY SYSTEM -->
+    <div class="page" id="library">
+    <div class="top-bar">
+        <h2>Library Dashboard</h2>
+        <button class="outline" onclick="logout()">Logout</button>
+    </div>
+
+    <input placeholder="Search book..." onkeyup="searchBooks(this.value)">
+
+    <div class="table-container">
+        <table>
+        <thead>
+            <tr>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="bookTable"></tbody>
+        </table>
+    </div>
+    </div>
+
+  <!-- DASHBOARD -->
+  <div class="page" id="dashboard">
+    <h2>Registration Successful</h2>
+    <p id="welcomeText"></p>
+    <button class="outline" onclick="logout()">Logout</button>
+  </div>
+
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function login() {
+  const user = loginUser.value.trim();
+  const pass = loginPass.value.trim();
+  const msg = document.getElementById("loginMsg");
+
+  if (!user || !pass) {
+    msg.innerText = "Please enter username and password";
+    return;
+  }
+
+  // Dummy login validation
+  if (user === "admin" && pass === "admin123") {
+    showPage("registration");
+  } else {
+    msg.innerText = "Invalid login credentials";
+  }
+}
+
+function registerUser(){
+  if(!name.value || !email.value || !phone.value){
+    alert("All fields required");
+    return;
+  }
+  showPage('library');
+  loadBooks();
+}
+
+function loadBooks(){
+  const table = document.getElementById("bookTable");
+  table.innerHTML="";
+  books.forEach((b,i)=>{
+    table.innerHTML += `
+      <tr>
+        <td>${b.name}</td>
+        <td>${b.author}</td>
+        <td>${b.category}</td>
+        <td>${b.issued ? "Issued" : "Available"}</td>
+        <td class="actions">
+          <button class="primary" onclick="issueBook(${i})">Issue</button>
+          <button class="outline" onclick="returnBook(${i})">Return</button>
+        </td>
+      </tr>`;
+  });
+}
+
+function issueBook(i){
+  if(!books[i].issued){
+    books[i].issued=true;
+    loadBooks();
+  }
+}
+
+function returnBook(i){
+  books[i].issued=false;
+  loadBooks();
+}
+
+function searchBooks(key){
+  const rows = document.querySelectorAll("#bookTable tr");
+  rows.forEach(r=>{
+    r.style.display = r.innerText.toLowerCase().includes(key.toLowerCase()) ? "" : "none";
+  });
+}
+
+function logout(){
+  showPage('home');
+}
+
+function submitRegistration() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const qualification = document.getElementById("qualification").value;
+  const experience = document.getElementById("experience").value.trim();
+  const msg = document.getElementById("regMsg");
+
+  if (!name || !email || !phone || !address || !qualification || !experience) {
+    msg.innerText = "All fields are required!";
+    return;
+  }
+
+  const userData = {
+    name, email, phone, address, qualification, experience
+  };
+
+  localStorage.setItem("registeredUser", JSON.stringify(userData));
+
+  document.getElementById("welcomeText").innerText =
+    `Welcome ${name}! Your details have been successfully registered.`;
+
+  showPage("library");
+}
+
+function logout() {
+  showPage("home");
+}
+</script>
+
+</body>
+</html>

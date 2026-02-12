@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        header{
+            display: flex;
+            justify-content: space-between;
+            background-color: rgb(238, 230, 121);
+            align-items: center;
+            height: 60px;
+            width: 100vw;
+        }
+        img{
+            height: 40px;
+            width: 60px;
+            padding-left: 100px;
+            padding-top: 8px;
+        }
+        .navs{
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            width: 300px;
+            height: 30px;
+            margin-right: 100px;
+            /* margin-left: 250px; */
+        }
+        .bt1{
+            height: 28px;
+            width: 80px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            color: white;
+            background-color: rgb(148, 148, 230);
+        }
+        .bt2{
+            height: 28px;
+            width: 80px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            color: white;
+            background-color: rgb(148, 148, 230);
+        }
+
+        /* Main  */
+        .container{
+            /* background-color: aqua; */
+            height: 70vh;
+            width: 100vw;
+            background-image: url('../MileStone1/Image/indoor-or-interior-modern-library-with-generative-ai-photo.jpeg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            color: #1e293b;
+        }
+        .container h1{
+            padding-top: 50px;
+            padding-left: 30px;
+        }
+        
+        /* footer */
+        footer{
+            width: 100vw;
+        }
+        .library-footer {
+        background-color: #1e293b;
+        color: #e5e7eb;
+        padding: 40px 0 0;
+        font-family: Arial, sans-serif;
+        }
+
+        .footer-container {
+        max-width: 1100px;
+        margin: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 0 20px;
+        }
+
+        .footer-section {
+        flex: 1 1 250px;
+        margin-bottom: 30px;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+        color: #ffffff;
+        margin-bottom: 15px;
+        }
+
+        .footer-section p {
+        line-height: 1.6;
+        font-size: 14px;
+        }
+
+        .footer-section ul {
+        list-style: none;
+        padding: 0;
+        }
+
+        .footer-section ul li {
+        margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+        color: #cbd5f5;
+        text-decoration: none;
+        font-size: 14px;
+        }
+
+        .footer-section ul li a:hover {
+        color: #38bdf8;
+        }
+
+        .footer-bottom {
+        background-color: #0f172a;
+        text-align: center;
+        padding: 15px 10px;
+        font-size: 14px;
+        }
+    </style>
+<body>
+    
+    <!-- Header -->
+    <header>
+        <div style="font-weight: bold; display: flex; align-items: center; gap: 8px;">
+            <img src="Image/book_header.jpg" alt="">Books
+        </div>
+
+        <div class="navs">
+            <div>
+                <a href="login.html"><button class="bt1">Login</button></a>
+            </div>
+            <div>
+                <a href="reg.html"><button class="bt2">Register</button></a>
+            </div>
+        </div>
+    
+    </header>
+
+    <!-- main body -->
+    <main  class="container">
+        <h1>Welcome to Library Management System</h1>
+    </main>
+
+    <!-- footer -->
+    <footer class="library-footer">
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h3>Library Management System</h3>
+      <p>
+        A digital platform to manage books, members, issue & return records
+        efficiently.
+      </p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Books</a></li>
+        <li><a href="#">Members</a></li>
+        <li><a href="#">Issue / Return</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>Email: library@lms.com</p>
+      <p>Phone: +91 12365 42601</p>
+      <p>Address: City Central Library</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Library Management System | All Rights Reserved</p>
+  </div>
+</footer>
+
+</body>
+</html>
